@@ -134,6 +134,15 @@ export default function WalletPage() {
             </span>
             {wallet ? "Changer de portefeuille" : "Créer un portefeuille"}
           </Link>
+          <Link
+            href="/wallet/create?mode=restore"
+            className="inline-flex items-center justify-center gap-2 px-4 py-2 bg-surface text-on-surface border border-outline-variant rounded-lg text-sm font-medium hover:bg-surface-container"
+          >
+            <span className="material-symbols-outlined text-lg" aria-hidden="true">
+              key
+            </span>
+            Restaurer avec 12 mots
+          </Link>
         </div>
       </div>
 
