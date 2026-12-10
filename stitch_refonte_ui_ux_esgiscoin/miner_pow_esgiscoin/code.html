@@ -1,0 +1,465 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Miner (PoW) — EsgisCoin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#1E40AF',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EFF4FF',
+        'light-on-primary-container': '#00288E',
+        'light-secondary': '#475569',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F1F5F9',
+        'light-on-secondary-container': '#0F172A',
+        'light-tertiary': '#006398',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#E7F2FF',
+        'light-on-tertiary-container': '#001D31',
+        'light-background': '#F7F8FA',
+        'light-on-background': '#0F172A',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#F1F5F9',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F8FA',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-surface-container-highest': '#CBD5E1',
+        'light-on-surface': '#0F172A',
+        'light-surface-variant': '#F1F5F9',
+        'light-on-surface-variant': '#627188',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#E5E7EB',
+        'light-inverse-surface': '#0F172A',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-inverse-primary': '#B8C4FF',
+        'light-error': '#BF0715',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFEDEA',
+        'light-on-error-container': '#93000B',
+        'light-success': '#006D30',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#E8F8EE',
+        'light-on-success-container': '#00210A',
+        'light-warning': '#904D00',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FFF4E5',
+        'light-on-warning-container': '#2F1500',
+        'light-info': '#006398',
+        'light-on-info': '#FFFFFF',
+        'light-info-container': '#E7F2FF',
+        'light-on-info-container': '#001D31',
+        'dark-primary': '#B8C4FF',
+        'dark-on-primary': '#002584',
+        'dark-primary-container': '#1E40AF',
+        'dark-on-primary-container': '#EFEFFF',
+        'dark-secondary': '#B9C7DF',
+        'dark-on-secondary': '#233144',
+        'dark-secondary-container': '#1E293B',
+        'dark-on-secondary-container': '#E2E8F0',
+        'dark-tertiary': '#93CCFF',
+        'dark-on-tertiary': '#003351',
+        'dark-tertiary-container': '#004B73',
+        'dark-on-tertiary-container': '#CCE5FF',
+        'dark-background': '#0B1120',
+        'dark-on-background': '#F1F5F9',
+        'dark-surface': '#0F172A',
+        'dark-surface-dim': '#0B1120',
+        'dark-surface-bright': '#1E293B',
+        'dark-surface-container-lowest': '#090E1A',
+        'dark-surface-container-low': '#0F172A',
+        'dark-surface-container': '#1E293B',
+        'dark-surface-container-high': '#334155',
+        'dark-surface-container-highest': '#475569',
+        'dark-on-surface': '#F1F5F9',
+        'dark-surface-variant': '#1E293B',
+        'dark-on-surface-variant': '#94A3B8',
+        'dark-outline': '#94A3B8',
+        'dark-outline-variant': '#334155',
+        'dark-inverse-surface': '#F1F5F9',
+        'dark-inverse-on-surface': '#0F172A',
+        'dark-inverse-primary': '#1E40AF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000B',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-success': '#79DB8D',
+        'dark-on-success': '#003916',
+        'dark-success-container': '#005323',
+        'dark-on-success-container': '#C5FFCA',
+        'dark-warning': '#FFB77D',
+        'dark-on-warning': '#4D2600',
+        'dark-warning-container': '#6E3900',
+        'dark-on-warning-container': '#FFDCC3',
+        'dark-info': '#93CCFF',
+        'dark-on-info': '#003351',
+        'dark-info-container': '#004B73',
+        'dark-on-info-container': '#CCE5FF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-sm': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Global App Header -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+        <a href="#portefeuille" class="flex items-center gap-gutter-sm shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" class="shrink-0">
+            <rect width="32" height="32" rx="8" fill="#1E40AF"></rect>
+            <path d="M9.5 11.5L16 8L22.5 11.5V20.5L16 24L9.5 20.5V11.5Z" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"></path>
+            <path d="M13 16H19M13 13H17.5M13 19H17.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+          <span class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">EsgisCoin</span>
+        </a>
+
+        <nav aria-label="Navigation principale" class="hidden md:flex items-center gap-gutter-xs">
+          <a href="#portefeuille" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">account_balance_wallet</span>
+            <span data-design-text-token="label-lg">Portefeuille</span>
+          </a>
+          <a href="#transferer" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">send</span>
+            <span data-design-text-token="label-lg">Transférer</span>
+          </a>
+          <a href="#miner" aria-current="page" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-primary-container text-light-on-primary-container font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">memory</span>
+            <span data-design-text-token="label-lg">Miner</span>
+          </a>
+          <a href="#explorateur" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">explore</span>
+            <span data-design-text-token="label-lg">Explorateur</span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm tabular-nums" data-design-text-token="label-sm">5 blocs</span>
+          </a>
+          <a href="#pairs" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">hub</span>
+            <span data-design-text-token="label-lg">Pairs</span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm tabular-nums" data-design-text-token="label-sm">0 pairs</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm relative">
+          <button id="node-selector-btn" type="button" aria-expanded="false" aria-controls="node-popover" class="inline-flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-xs py-0.5 rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm">
+              <span class="material-symbols-outlined text-sm" aria-hidden="true">check_circle</span>
+              <span class="hidden sm:inline" data-design-text-token="label-sm">Connecté</span>
+            </span>
+            <span id="node-url-display" class="font-mono text-mono-sm text-light-on-surface hidden lg:inline" data-design-text-token="mono-sm">localhost:3001</span>
+            <span class="material-symbols-outlined text-base text-light-on-surface-variant" aria-hidden="true">expand_more</span>
+          </button>
+
+          <div id="node-popover" hidden role="dialog" aria-label="Configuration du nœud" class="absolute right-0 top-12 w-80 bg-light-surface border border-light-outline-variant rounded-md shadow-md p-gutter-md z-40 flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <span class="font-title text-title-sm text-light-on-surface">Nœud EsgisCoin</span>
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-sm bg-light-success-container text-light-on-success-container font-label text-label-sm">Connecté</span>
+            </div>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface">URL du nœud RPC</span>
+              <input id="node-url-input" type="url" value="http://localhost:3001" class="w-full px-gutter-sm py-gutter-sm bg-light-surface text-light-on-surface border border-light-outline-variant rounded font-mono text-mono-sm">
+            </label>
+            <div class="flex items-center justify-end gap-gutter-sm">
+              <button id="node-cancel-btn" type="button" class="px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant font-label text-label-sm">Annuler</button>
+              <button id="node-apply-btn" type="button" class="px-gutter-md py-gutter-xs bg-light-primary text-light-on-primary rounded font-label text-label-sm">Appliquer</button>
+            </div>
+          </div>
+
+          <button id="mobile-menu-btn" type="button" aria-label="Ouvrir le menu" class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline-variant bg-light-surface text-light-on-surface">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <nav id="mobile-nav" hidden aria-label="Navigation mobile" class="md:hidden border-t border-light-outline-variant bg-light-surface px-gutter-md py-gutter-sm flex flex-col gap-gutter-xs">
+        <a href="#portefeuille" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant font-label text-label-lg">Portefeuille</a>
+        <a href="#transferer" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant font-label text-label-lg">Transférer</a>
+        <a href="#miner" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded bg-light-primary-container text-light-on-primary-container font-label text-label-lg">Miner</a>
+        <a href="#explorateur" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant font-label text-label-lg"><span>Explorateur</span><span class="px-gutter-sm py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">5 blocs</span></a>
+        <a href="#pairs" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant font-label text-label-lg"><span>Pairs</span><span class="px-gutter-sm py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">0 pairs</span></a>
+      </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md md:px-page-margin py-gutter-lg md:py-gutter-xl flex flex-col gap-gutter-lg">
+
+      <!-- Page Header -->
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md">
+        <div>
+          <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Miner un bloc (Proof-of-Work)</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+            Validez les transactions en attente par recherche de nonce SHA-256 et recevez la récompense de bloc.
+          </p>
+        </div>
+        <span id="mining-status-badge" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm self-start sm:self-center">
+          <span class="material-symbols-outlined text-base" aria-hidden="true">pause_circle</span>
+          <span id="mining-status-text">Mineur inactif</span>
+        </span>
+      </div>
+
+      <!-- Pedagogical Collapsible Box -->
+      <details class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-md shadow-sm">
+        <summary class="flex items-center justify-between cursor-pointer font-title text-title-sm text-light-on-surface list-none">
+          <span class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-light-primary text-xl" aria-hidden="true">school</span>
+            <span>Comment fonctionne le Proof-of-Work (SHA-256) sur EsgisCoin ?</span>
+          </span>
+          <span class="material-symbols-outlined text-light-on-surface-variant" aria-hidden="true">expand_more</span>
+        </summary>
+        <p class="mt-gutter-sm pt-gutter-sm border-t border-light-outline-variant font-body text-body-sm text-light-on-surface-variant">
+          Votre navigateur incrémente un nombre appelé « nonce » jusqu&#39;à ce que l&#39;empreinte SHA-256 du bloc candidat commence par le nombre de zéros requis par la difficulté (actuellement 4 zéros). Une fois trouvé, le bloc est scellé et ajouté à la chaîne.
+        </p>
+      </details>
+
+      <!-- Main Grid: Configuration (5 cols) + Live Mining Telemetry & Result (7 cols) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+        <!-- Configuration Card -->
+        <article class="lg:col-span-5 bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <h2 class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Paramètres du bloc candidat</h2>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface">Adresse de récompense</span>
+            <input type="text" value="0x7f9c4e2b8a1d5039c64b12e893f04a12" class="w-full px-gutter-md py-gutter-sm bg-light-surface text-light-on-surface border border-light-outline-variant rounded font-mono text-mono-sm focus:border-light-primary focus:ring-2 focus:ring-light-primary-container focus:outline-none">
+          </label>
+
+          <div class="grid grid-cols-2 gap-gutter-md pt-gutter-xs">
+            <div class="p-gutter-md bg-light-surface-container-low border border-light-outline-variant rounded flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Transactions en attente</span>
+              <span class="font-mono text-mono-md text-light-on-surface tabular-nums">3 tx (0,15 EGC)</span>
+            </div>
+            <div class="p-gutter-md bg-light-surface-container-low border border-light-outline-variant rounded flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Récompense fixe</span>
+              <span class="font-mono text-mono-md text-light-success tabular-nums">50,00 EGC</span>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between py-gutter-sm border-t border-light-outline-variant">
+            <span class="font-body text-body-sm text-light-on-surface-variant">Difficulté cible</span>
+            <span class="font-mono text-mono-sm text-light-on-surface">0000... (4 zéros)</span>
+          </div>
+
+          <button id="toggle-mining-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm bg-light-primary text-light-on-primary rounded font-label text-label-lg hover:bg-light-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change">
+            <span id="toggle-mining-icon" class="material-symbols-outlined text-lg" aria-hidden="true">play_arrow</span>
+            <span id="toggle-mining-label" data-design-text-token="label-lg">Démarrer le minage</span>
+          </button>
+        </article>
+
+        <!-- Telemetry & Result -->
+        <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+
+          <!-- Live Progress Card -->
+          <article class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <h2 class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Activité du mineur</h2>
+              <span id="mining-elapsed" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">00:00</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+              <div class="p-gutter-md bg-light-surface-container-low border border-light-outline-variant rounded flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">Hashrate</span>
+                <span id="hashrate-val" class="font-mono text-headline-md text-light-on-surface tabular-nums">0 kH/s</span>
+              </div>
+              <div class="p-gutter-md bg-light-surface-container-low border border-light-outline-variant rounded flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">Nonce courant</span>
+                <span id="nonce-val" class="font-mono text-headline-md text-light-on-surface tabular-nums">0</span>
+              </div>
+              <div class="p-gutter-md bg-light-surface-container-low border border-light-outline-variant rounded flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">Hauteur visée</span>
+                <span class="font-mono text-headline-md text-light-on-surface tabular-nums">Bloc #6</span>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between font-label text-label-sm text-light-on-surface-variant">
+                <span>Progression estimée</span>
+                <span id="progress-pct" class="tabular-nums">0%</span>
+              </div>
+              <div class="w-full h-2.5 bg-light-surface-container rounded-full overflow-hidden">
+                <div id="mining-progress-bar" class="h-full bg-light-primary rounded-full transition-all duration-state-change" style="width: 0%;"></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Last Mined Block Result -->
+          <article class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-light-success text-xl" aria-hidden="true">verified</span>
+                <h2 class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Dernier bloc miné (#5)</h2>
+              </div>
+              <a href="#explorateur" class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-primary hover:underline">
+                <span>Voir dans l&#39;explorateur</span>
+                <span class="material-symbols-outlined text-base" aria-hidden="true">open_in_new</span>
+              </a>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md pt-gutter-xs border-t border-light-outline-variant">
+              <div class="sm:col-span-2 flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">Hash du bloc</span>
+                <span class="font-mono text-mono-sm text-light-on-surface break-all">00004a91f3b8c201e74d90a15f628c11</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">Nonce &amp; Récompense</span>
+                <span class="font-mono text-mono-sm text-light-success tabular-nums">41 820 • +50,00 EGC</span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="bg-light-surface border-t border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-md flex flex-col sm:flex-row items-center justify-between gap-gutter-sm text-light-on-surface-variant">
+        <span class="font-body text-body-sm" data-design-text-token="body-sm">EsgisCoin v1.2.0 • Blockchain pédagogique Proof-of-Work (SHA-256) &amp; EdDSA</span>
+        <div class="flex items-center gap-gutter-md font-label text-label-sm">
+          <a href="#explorateur" class="hover:text-light-on-surface">Explorateur</a>
+          <a href="#pairs" class="hover:text-light-on-surface">État du réseau</a>
+          <a href="#docs" class="hover:text-light-on-surface">Documentation</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var mining = false;
+      var timer = null;
+      var nonce = 0;
+      var seconds = 0;
+      var pct = 0;
+
+      var btn = document.getElementById('toggle-mining-btn');
+      var icon = document.getElementById('toggle-mining-icon');
+      var label = document.getElementById('toggle-mining-label');
+      var statusBadge = document.getElementById('mining-status-badge');
+      var statusText = document.getElementById('mining-status-text');
+      var hashrateEl = document.getElementById('hashrate-val');
+      var nonceEl = document.getElementById('nonce-val');
+      var elapsedEl = document.getElementById('mining-elapsed');
+      var pctEl = document.getElementById('progress-pct');
+      var barEl = document.getElementById('mining-progress-bar');
+
+      btn.addEventListener('click', function () {
+        mining = !mining;
+        if (mining) {
+          icon.textContent = 'stop';
+          label.textContent = 'Arrêter le minage';
+          btn.className = 'w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm bg-light-error text-light-on-error rounded font-label text-label-lg hover:bg-light-on-error-container transition-colors duration-state-change';
+          statusBadge.className = 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-info-container text-light-on-info-container font-label text-label-sm self-start sm:self-center';
+          statusText.textContent = 'Minage en cours';
+          timer = setInterval(function () {
+            seconds += 1;
+            nonce += 14200;
+            pct = Math.min(100, pct + 15);
+            hashrateEl.textContent = '142,8 kH/s';
+            nonceEl.textContent = nonce.toLocaleString('fr-FR');
+            elapsedEl.textContent = '00:' + (seconds < 10 ? '0' + seconds : seconds);
+            pctEl.textContent = pct + '%';
+            barEl.style.width = pct + '%';
+            if (pct >= 100) {
+              clearInterval(timer);
+              mining = false;
+              icon.textContent = 'play_arrow';
+              label.textContent = 'Démarrer le minage';
+              btn.className = 'w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm bg-light-primary text-light-on-primary rounded font-label text-label-lg hover:bg-light-on-primary-container transition-colors duration-state-change';
+              statusBadge.className = 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm self-start sm:self-center';
+              statusText.textContent = 'Bloc #6 miné (+50,00 EGC)';
+            }
+          }, 600);
+        } else {
+          clearInterval(timer);
+          icon.textContent = 'play_arrow';
+          label.textContent = 'Démarrer le minage';
+          btn.className = 'w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm bg-light-primary text-light-on-primary rounded font-label text-label-lg hover:bg-light-on-primary-container transition-colors duration-state-change';
+          statusBadge.className = 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm self-start sm:self-center';
+          statusText.textContent = 'Mineur inactif';
+          hashrateEl.textContent = '0 kH/s';
+        }
+      });
+
+      var nodeBtn = document.getElementById('node-selector-btn');
+      var nodePopover = document.getElementById('node-popover');
+      nodeBtn.addEventListener('click', function () { nodePopover.hidden = !nodePopover.hidden; });
+      document.getElementById('node-cancel-btn').addEventListener('click', function () { nodePopover.hidden = true; });
+      document.getElementById('node-apply-btn').addEventListener('click', function () {
+        var val = document.getElementById('node-url-input').value.replace(/^https?:\/\//, '');
+        document.getElementById('node-url-display').textContent = val || 'localhost:3001';
+        nodePopover.hidden = true;
+      });
+      document.getElementById('mobile-menu-btn').addEventListener('click', function () {
+        var nav = document.getElementById('mobile-nav');
+        nav.hidden = !nav.hidden;
+      });
+    })();
+  </script>
+
+
+</body></html>

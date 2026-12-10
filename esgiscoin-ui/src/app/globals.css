@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-background: #f7f8fa;
+  --color-on-background: #0f172a;
+  --color-surface: #ffffff;
+  --color-surface-dim: #f1f5f9;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f7f8fa;
+  --color-surface-container: #f1f5f9;
+  --color-surface-container-high: #e2e8f0;
+  --color-surface-container-highest: #cbd5e1;
+  --color-surface-variant: #f1f5f9;
+  --color-on-surface: #0f172a;
+  --color-on-surface-variant: #627188;
+  --color-outline: #64748b;
+  --color-outline-variant: #e5e7eb;
+
+  --color-primary: #1e40af;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #eff4ff;
+  --color-on-primary-container: #00288e;
+  --color-secondary: #475569;
+  --color-tertiary: #006398;
+  --color-tertiary-container: #e7f2ff;
+  --color-on-tertiary-container: #001d31;
+
+  --color-error: #bf0715;
+  --color-error-container: #ffedea;
+  --color-on-error-container: #93000b;
+  --color-success: #006d30;
+  --color-success-container: #e8f8ee;
+  --color-on-success-container: #00210a;
+  --color-warning: #904d00;
+  --color-warning-container: #fff4e5;
+  --color-on-warning-container: #2f1500;
+  --color-info: #006398;
+  --color-info-container: #e7f2ff;
+  --color-on-info-container: #001d31;
+
+  --color-inverse-surface: #0f172a;
+  --color-inverse-on-surface: #f8fafc;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+
+  body {
+    background: var(--color-background);
+    color: var(--color-on-surface);
+  }
+
+  .material-symbols-outlined {
+    font-family: "Material Symbols Outlined";
+    font-weight: normal;
+    font-style: normal;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    display: inline-block;
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+    font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+    -webkit-font-feature-settings: "liga";
+    -webkit-font-smoothing: antialiased;
+  }
+}

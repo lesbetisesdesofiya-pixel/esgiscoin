@@ -1,0 +1,449 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pairs (P2P) — EsgisCoin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#1E40AF',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EFF4FF',
+        'light-on-primary-container': '#00288E',
+        'light-secondary': '#475569',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F1F5F9',
+        'light-on-secondary-container': '#0F172A',
+        'light-tertiary': '#006398',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#E7F2FF',
+        'light-on-tertiary-container': '#001D31',
+        'light-background': '#F7F8FA',
+        'light-on-background': '#0F172A',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#F1F5F9',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F8FA',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-surface-container-highest': '#CBD5E1',
+        'light-on-surface': '#0F172A',
+        'light-surface-variant': '#F1F5F9',
+        'light-on-surface-variant': '#627188',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#E5E7EB',
+        'light-inverse-surface': '#0F172A',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-inverse-primary': '#B8C4FF',
+        'light-error': '#BF0715',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFEDEA',
+        'light-on-error-container': '#93000B',
+        'light-success': '#006D30',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#E8F8EE',
+        'light-on-success-container': '#00210A',
+        'light-warning': '#904D00',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FFF4E5',
+        'light-on-warning-container': '#2F1500',
+        'light-info': '#006398',
+        'light-on-info': '#FFFFFF',
+        'light-info-container': '#E7F2FF',
+        'light-on-info-container': '#001D31',
+        'dark-primary': '#B8C4FF',
+        'dark-on-primary': '#002584',
+        'dark-primary-container': '#1E40AF',
+        'dark-on-primary-container': '#EFEFFF',
+        'dark-secondary': '#B9C7DF',
+        'dark-on-secondary': '#233144',
+        'dark-secondary-container': '#1E293B',
+        'dark-on-secondary-container': '#E2E8F0',
+        'dark-tertiary': '#93CCFF',
+        'dark-on-tertiary': '#003351',
+        'dark-tertiary-container': '#004B73',
+        'dark-on-tertiary-container': '#CCE5FF',
+        'dark-background': '#0B1120',
+        'dark-on-background': '#F1F5F9',
+        'dark-surface': '#0F172A',
+        'dark-surface-dim': '#0B1120',
+        'dark-surface-bright': '#1E293B',
+        'dark-surface-container-lowest': '#090E1A',
+        'dark-surface-container-low': '#0F172A',
+        'dark-surface-container': '#1E293B',
+        'dark-surface-container-high': '#334155',
+        'dark-surface-container-highest': '#475569',
+        'dark-on-surface': '#F1F5F9',
+        'dark-surface-variant': '#1E293B',
+        'dark-on-surface-variant': '#94A3B8',
+        'dark-outline': '#94A3B8',
+        'dark-outline-variant': '#334155',
+        'dark-inverse-surface': '#F1F5F9',
+        'dark-inverse-on-surface': '#0F172A',
+        'dark-inverse-primary': '#1E40AF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000B',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-success': '#79DB8D',
+        'dark-on-success': '#003916',
+        'dark-success-container': '#005323',
+        'dark-on-success-container': '#C5FFCA',
+        'dark-warning': '#FFB77D',
+        'dark-on-warning': '#4D2600',
+        'dark-warning-container': '#6E3900',
+        'dark-on-warning-container': '#FFDCC3',
+        'dark-info': '#93CCFF',
+        'dark-on-info': '#003351',
+        'dark-info-container': '#004B73',
+        'dark-on-info-container': '#CCE5FF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-sm': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Global App Header -->
+    <header class="relative z-30 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+        <a href="#portefeuille" class="flex items-center gap-gutter-sm shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" class="shrink-0">
+            <rect width="32" height="32" rx="8" fill="#1E40AF"></rect>
+            <path d="M9.5 11.5L16 8L22.5 11.5V20.5L16 24L9.5 20.5V11.5Z" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"></path>
+            <path d="M13 16H19M13 13H17.5M13 19H17.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+          <span class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">EsgisCoin</span>
+        </a>
+
+        <nav aria-label="Navigation principale" class="hidden md:flex items-center gap-gutter-xs">
+          <a href="#portefeuille" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">account_balance_wallet</span>
+            <span data-design-text-token="label-lg">Portefeuille</span>
+          </a>
+          <a href="#transferer" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">send</span>
+            <span data-design-text-token="label-lg">Transférer</span>
+          </a>
+          <a href="#miner" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">memory</span>
+            <span data-design-text-token="label-lg">Miner</span>
+          </a>
+          <a href="#explorateur" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">explore</span>
+            <span data-design-text-token="label-lg">Explorateur</span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm tabular-nums" data-design-text-token="label-sm">5 blocs</span>
+          </a>
+          <a href="#pairs" aria-current="page" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-primary-container text-light-on-primary-container font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">hub</span>
+            <span data-design-text-token="label-lg">Pairs</span>
+            <span id="nav-peers-badge" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm tabular-nums" data-design-text-token="label-sm">4 pairs</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm relative">
+          <button id="node-selector-btn" type="button" aria-expanded="false" aria-controls="node-popover" class="inline-flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface hover:bg-light-surface-container-low">
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-xs py-0.5 rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm">
+              <span class="material-symbols-outlined text-sm" aria-hidden="true">check_circle</span>
+              <span class="hidden sm:inline" data-design-text-token="label-sm">Connecté</span>
+            </span>
+            <span id="node-url-display" class="font-mono text-mono-sm text-light-on-surface hidden lg:inline">localhost:3001</span>
+            <span class="material-symbols-outlined text-base text-light-on-surface-variant" aria-hidden="true">expand_more</span>
+          </button>
+
+          <div id="node-popover" hidden role="dialog" aria-label="Configuration du nœud" class="absolute right-0 top-12 w-80 bg-light-surface border border-light-outline-variant rounded-md shadow-md p-gutter-md z-40 flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <span class="font-title text-title-sm text-light-on-surface">Nœud EsgisCoin</span>
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-sm bg-light-success-container text-light-on-success-container font-label text-label-sm">Connecté</span>
+            </div>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface">URL du nœud RPC</span>
+              <input id="node-url-input" type="url" value="http://localhost:3001" class="w-full px-gutter-sm py-gutter-sm bg-light-surface text-light-on-surface border border-light-outline-variant rounded font-mono text-mono-sm">
+            </label>
+            <div class="flex items-center justify-end gap-gutter-sm">
+              <button id="node-cancel-btn" type="button" class="px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant font-label text-label-sm">Annuler</button>
+              <button id="node-apply-btn" type="button" class="px-gutter-md py-gutter-xs bg-light-primary text-light-on-primary rounded font-label text-label-sm">Appliquer</button>
+            </div>
+          </div>
+
+          <button id="mobile-menu-btn" type="button" aria-label="Ouvrir le menu" class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline-variant bg-light-surface text-light-on-surface">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <nav id="mobile-nav" hidden aria-label="Navigation mobile" class="md:hidden border-t border-light-outline-variant bg-light-surface px-gutter-md py-gutter-sm flex flex-col gap-gutter-xs">
+        <a href="#portefeuille" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant font-label text-label-lg">Portefeuille</a>
+        <a href="#transferer" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant font-label text-label-lg">Transférer</a>
+        <a href="#miner" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant font-label text-label-lg">Miner</a>
+        <a href="#explorateur" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant font-label text-label-lg"><span>Explorateur</span><span class="px-gutter-sm py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">5 blocs</span></a>
+        <a href="#pairs" aria-current="page" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded bg-light-primary-container text-light-on-primary-container font-label text-label-lg"><span>Pairs</span><span id="mobile-nav-peers-badge" class="px-gutter-sm py-0.5 rounded-full bg-light-surface text-light-on-primary-container font-label text-label-sm">4 pairs</span></a>
+      </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md md:px-page-margin py-gutter-lg md:py-gutter-xl flex flex-col gap-gutter-lg">
+
+      <!-- Page Header + Chain Sync Indicator -->
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md">
+        <div>
+          <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Pairs réseau (P2P)</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+            Connectez votre nœud à d&#39;autres nœuds EsgisCoin pour diffuser les blocs et synchroniser la chaîne.
+          </p>
+        </div>
+
+        <div class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm bg-light-surface border border-light-outline-variant rounded-md self-start sm:self-center">
+          <span class="material-symbols-outlined text-light-success text-lg" aria-hidden="true">sync</span>
+          <div class="flex flex-col">
+            <span class="font-label text-label-sm text-light-on-surface">Chaîne locale synchronisée</span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Hauteur #5 • Consensus SHA-256</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2-Tab Navigation Bar -->
+      <div role="tablist" aria-label="Vues du réseau P2P" class="flex items-center gap-gutter-md border-b border-light-outline-variant">
+        <a href="#topologie" role="tab" aria-selected="true" class="inline-flex items-center gap-gutter-xs px-gutter-sm pb-gutter-sm border-b-2 border-light-primary text-light-primary font-label text-label-lg">
+          <span class="material-symbols-outlined text-lg" aria-hidden="true">lan</span>
+          <span data-design-text-token="label-lg">Topologie du réseau</span>
+        </a>
+        <a href="#liste" role="tab" aria-selected="false" class="inline-flex items-center gap-gutter-xs px-gutter-sm pb-gutter-sm border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg">
+          <span class="material-symbols-outlined text-lg" aria-hidden="true">format_list_bulleted</span>
+          <span data-design-text-token="label-lg">Liste &amp; Recherche</span>
+          <span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm tabular-nums" data-design-text-token="label-sm">4</span>
+        </a>
+      </div>
+
+      <!-- Compact Network KPIs -->
+      <section aria-label="Indicateurs du réseau" class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+        <div class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-md shadow-sm flex items-center justify-between">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Pairs actifs</span>
+            <span class="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">4</span>
+          </div>
+          <div class="w-10 h-10 rounded-full bg-light-primary-container text-light-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">hub</span>
+          </div>
+        </div>
+
+        <div class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-md shadow-sm flex items-center justify-between">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Hauteur consensus</span>
+            <span class="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">#5</span>
+          </div>
+          <div class="w-10 h-10 rounded-full bg-light-success-container text-light-on-success-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">verified</span>
+          </div>
+        </div>
+
+        <div class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-md shadow-sm flex items-center justify-between">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Latence moyenne</span>
+            <span class="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">31 ms</span>
+          </div>
+          <div class="w-10 h-10 rounded-full bg-light-info-container text-light-on-info-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">speed</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Large Full-Width P2P Topology Card -->
+      <section aria-labelledby="topology-title" class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+          <div>
+            <h2 id="topology-title" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Topologie du réseau P2P</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Vue en temps réel des connexions actives et de la propagation des blocs SHA-256.</p>
+          </div>
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm self-start sm:self-center" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-sm" aria-hidden="true">lan</span>
+            <span>Maillage actif (4 pairs)</span>
+          </span>
+        </div>
+
+        <div class="w-full bg-light-surface-container-low border border-light-outline-variant rounded p-gutter-md flex items-center justify-center overflow-x-auto">
+          <svg viewBox="0 0 1040 420" class="w-full min-w-[680px] h-[420px]" role="img" aria-label="Topologie complète du réseau P2P reliant localhost:3001 à 4 pairs">
+            <!-- Mesh edges between peers -->
+            <line x1="185" y1="88" x2="185" y2="332" stroke="#CBD5E1" stroke-width="1.5"></line>
+            <line x1="855" y1="88" x2="855" y2="332" stroke="#CBD5E1" stroke-width="1.5"></line>
+            <line x1="185" y1="88" x2="855" y2="88" stroke="#E2E8F0" stroke-width="1.5" stroke-dasharray="6 4"></line>
+            <line x1="185" y1="332" x2="855" y2="332" stroke="#E2E8F0" stroke-width="1.5" stroke-dasharray="6 4"></line>
+
+            <!-- Primary edges to Local Node -->
+            <line x1="520" y1="210" x2="185" y2="88" stroke="#1E40AF" stroke-width="2.5"></line>
+            <line x1="520" y1="210" x2="185" y2="332" stroke="#1E40AF" stroke-width="2.5"></line>
+            <line x1="520" y1="210" x2="855" y2="88" stroke="#1E40AF" stroke-width="2.5"></line>
+            <line x1="520" y1="210" x2="855" y2="332" stroke="#904D00" stroke-width="2.5" stroke-dasharray="6 4"></line>
+
+            <!-- Latency pills on edges -->
+            <rect x="322" y="136" width="54" height="22" rx="11" fill="#FFFFFF" stroke="#E5E7EB"></rect>
+            <text x="349" y="151" text-anchor="middle" fill="#1E40AF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="500">12 ms</text>
+
+            <rect x="322" y="262" width="54" height="22" rx="11" fill="#FFFFFF" stroke="#E5E7EB"></rect>
+            <text x="349" y="277" text-anchor="middle" fill="#1E40AF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="500">24 ms</text>
+
+            <rect x="664" y="136" width="54" height="22" rx="11" fill="#FFFFFF" stroke="#E5E7EB"></rect>
+            <text x="691" y="151" text-anchor="middle" fill="#1E40AF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="500">38 ms</text>
+
+            <rect x="664" y="262" width="54" height="22" rx="11" fill="#FFF4E5" stroke="#904D00"></rect>
+            <text x="691" y="277" text-anchor="middle" fill="#904D00" font-family="JetBrains Mono, monospace" font-size="11" font-weight="500">51 ms</text>
+
+            <!-- Peer 1 (Top Left) -->
+            <rect x="45" y="42" width="280" height="92" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"></rect>
+            <circle cx="71" cy="70" r="6" fill="#006D30"></circle>
+            <text x="87" y="74" fill="#0F172A" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600">http://localhost:3002</text>
+            <text x="65" y="98" fill="#627188" font-family="Inter, sans-serif" font-size="12">Statut : Synchronisé • Hauteur #5</text>
+            <text x="65" y="118" fill="#627188" font-family="JetBrains Mono, monospace" font-size="11">Hash : 00004a91...8c11</text>
+
+            <!-- Peer 2 (Bottom Left) -->
+            <rect x="45" y="286" width="280" height="92" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"></rect>
+            <circle cx="71" cy="314" r="6" fill="#006D30"></circle>
+            <text x="87" y="318" fill="#0F172A" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600">http://192.168.1.42:3001</text>
+            <text x="65" y="342" fill="#627188" font-family="Inter, sans-serif" font-size="12">Statut : Synchronisé • Hauteur #5</text>
+            <text x="65" y="362" fill="#627188" font-family="JetBrains Mono, monospace" font-size="11">Hash : 00004a91...8c11</text>
+
+            <!-- Local Node (Center) -->
+            <rect x="405" y="158" width="230" height="104" rx="12" fill="#1E40AF"></rect>
+            <text x="520" y="190" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="15" font-weight="600">Nœud local (Vous)</text>
+            <text x="520" y="214" text-anchor="middle" fill="#EFF4FF" font-family="JetBrains Mono, monospace" font-size="13">localhost:3001</text>
+            <text x="520" y="240" text-anchor="middle" fill="#EFF4FF" font-family="Inter, sans-serif" font-size="12">Hauteur #5 • 00004a91...8c11</text>
+
+            <!-- Peer 3 (Top Right) -->
+            <rect x="715" y="42" width="280" height="92" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"></rect>
+            <circle cx="741" cy="70" r="6" fill="#006D30"></circle>
+            <text x="757" y="74" fill="#0F172A" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600">https://paris.esgis.edu:3001</text>
+            <text x="735" y="98" fill="#627188" font-family="Inter, sans-serif" font-size="12">Statut : Synchronisé • Hauteur #5</text>
+            <text x="735" y="118" fill="#627188" font-family="JetBrains Mono, monospace" font-size="11">Hash : 00004a91...8c11</text>
+
+            <!-- Peer 4 (Bottom Right) -->
+            <rect x="715" y="286" width="280" height="92" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"></rect>
+            <circle cx="741" cy="314" r="6" fill="#904D00"></circle>
+            <text x="757" y="318" fill="#0F172A" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600">https://lyon.esgis.edu:3001</text>
+            <text x="735" y="342" fill="#904D00" font-family="Inter, sans-serif" font-size="12">Statut : Sync en cours • Hauteur #4</text>
+            <text x="735" y="362" fill="#627188" font-family="JetBrains Mono, monospace" font-size="11">Hash : 00008e12...4f09</text>
+          </svg>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-xs font-label text-label-sm text-light-on-surface-variant">
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <span class="inline-flex items-center gap-gutter-xs">
+              <span class="w-2.5 h-2.5 rounded-full bg-light-success inline-block" aria-hidden="true"></span>
+              <span>Synchronisé (Bloc #5)</span>
+            </span>
+            <span class="inline-flex items-center gap-gutter-xs">
+              <span class="w-2.5 h-2.5 rounded-full bg-light-warning inline-block" aria-hidden="true"></span>
+              <span>Synchronisation en cours (Bloc #4)</span>
+            </span>
+            <span class="inline-flex items-center gap-gutter-xs">
+              <span class="w-2.5 h-2.5 rounded-full bg-light-primary inline-block" aria-hidden="true"></span>
+              <span>Nœud local</span>
+            </span>
+          </div>
+          <span class="tabular-nums">Dernière vérification : 09/12/2026 12:15</span>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="bg-light-surface border-t border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-md flex flex-col sm:flex-row items-center justify-between gap-gutter-sm text-light-on-surface-variant">
+        <span class="font-body text-body-sm" data-design-text-token="body-sm">EsgisCoin v1.2.0 • Blockchain pédagogique Proof-of-Work (SHA-256) &amp; EdDSA</span>
+        <div class="flex items-center gap-gutter-md font-label text-label-sm">
+          <a href="#explorateur" class="hover:text-light-on-surface">Explorateur</a>
+          <a href="#pairs" class="hover:text-light-on-surface">État du réseau</a>
+          <a href="#docs" class="hover:text-light-on-surface">Documentation</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <div id="toast" hidden role="status" class="fixed bottom-6 right-6 z-50 flex items-center gap-gutter-sm px-gutter-md py-gutter-sm bg-light-inverse-surface text-light-inverse-on-surface rounded shadow-md font-body text-body-sm">
+    <span class="material-symbols-outlined text-base" aria-hidden="true">check_circle</span>
+    <span id="toast-message"></span>
+  </div>
+
+  <script>
+    (function () {
+      var nodeBtn = document.getElementById('node-selector-btn');
+      var nodePopover = document.getElementById('node-popover');
+      nodeBtn.addEventListener('click', function () { nodePopover.hidden = !nodePopover.hidden; });
+      document.getElementById('node-cancel-btn').addEventListener('click', function () { nodePopover.hidden = true; });
+      document.getElementById('node-apply-btn').addEventListener('click', function () {
+        var val = document.getElementById('node-url-input').value.replace(/^https?:\/\//, '');
+        document.getElementById('node-url-display').textContent = val || 'localhost:3001';
+        nodePopover.hidden = true;
+      });
+      document.getElementById('mobile-menu-btn').addEventListener('click', function () {
+        var nav = document.getElementById('mobile-nav');
+        nav.hidden = !nav.hidden;
+      });
+    })();
+  </script>
+
+
+</body></html>
