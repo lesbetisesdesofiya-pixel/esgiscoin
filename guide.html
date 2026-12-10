@@ -1,0 +1,75 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Guide EsgisCoin</title><style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#f1f5f9;color:#0f172a;line-height:1.6}.w{max-width:960px;margin:0 auto;padding:24px 16px 64px}h1{font-size:26px;margin:0 0 6px}h2{font-size:19px;margin:28px 0 8px;border-bottom:2px solid #1e40af;padding-bottom:4px;color:#1e40af}h3{font-size:15px;margin:16px 0 4px;color:#334155}p{margin:6px 0}ul{padding-left:20px;margin:6px 0}li{margin:4px 0}code{font-family:Consolas,"Courier New",monospace;font-size:13px;background:#e2e8f0;padding:1px 5px;border-radius:4px}pre{background:#0f172a;color:#e2e8f0;padding:12px 14px;border-radius:8px;overflow-x:auto;font-size:13px;line-height:1.5;position:relative;margin:8px 0}pre code{background:none;color:inherit;padding:0;white-space:pre}.copy{position:absolute;top:8px;right:8px;background:#1e40af;color:#fff;border:0;border-radius:6px;padding:4px 10px;font-size:12px;cursor:pointer}.nav{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 24px}.nav a{padding:6px 12px;background:#fff;border:1px solid #cbd5e1;border-radius:8px;text-decoration:none;color:#1e40af;font-size:13px;font-weight:500}.note{background:#fff7ed;border-left:4px solid #ea580c;padding:10px 12px;margin:10px 0;border-radius:4px;font-size:14px}table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}th,td{border:1px solid #cbd5e1;padding:8px 10px;text-align:left;vertical-align:top}th{background:#e2e8f0}footer{margin-top:40px;padding-top:16px;border-top:1px solid #cbd5e1;font-size:12px;color:#64748b}</style></head><body><div class="w">
+<header><h1>Guide EsgisCoin — démarrage hors ligne</h1><p>Ce fichier fonctionne sans connexion internet.</p><div class="nav"><a href="#prereq">Prérequis</a><a href="#backend">Nœud</a><a href="#frontend">Interface</a><a href="#second">Second nœud</a><a href="#multi">Multi-PC</a><a href="#mine">Miner</a><a href="#wallet">Portefeuille</a><a href="#trouble">Dépannage</a></div></header>
+<h2 id="prereq">1. Prérequis</h2><ul><li>Node.js v20 ou plus (testé avec v26).</li><li>npm (fourni avec Node.js).</li><li>Un terminal : Git Bash (recommandé sur Windows) ou PowerShell.</li></ul>
+<h2 id="backend">2. Démarrer un nœud (backend Express)</h2><p>Le nœud écoute sur <code>localhost</code>. La variable <code>PORT</code> est obligatoire : l'option <code>-p</code> est écrasée si <code>PORT</code> vaut 0.</p>
+<h3>Bash (Git Bash)</h3><pre><code>cd naivecoin-master
+PORT=3001 node bin/naivecoin.js --name 1</code><button class="copy" onclick="copy(this)">Copier</button></pre>
+<h3>PowerShell</h3><pre><code>cd naivecoin-master
+$env:PORT="3001"
+$env:NAME="1"
+node bin/naivecoin.js
+</code><button class="copy" onclick="copy(this)">Copier</button></pre>
+<p>Au démarrage, le nœud affiche son adresse de portefeuille, ses 12 mots de récupération et l'URL de la console : <code>http://localhost:3001/miner</code>.</p>
+<div class="note">Chaque nœud a son propre portefeuille dans <code>data/&lt;nom&gt;/miner.json</code>. Le premier bloc (Genesis) se mine sans transaction.</div>
+<h2 id="frontend">3. Démarrer l'interface (frontend Next.js)</h2>
+<pre><code>cd esgiscoin-ui
+npm install
+npm run dev
+</code><button class="copy" onclick="copy(this)">Copier</button></pre>
+<p>Serveur de dev : <code>http://localhost:3000</code>. Connexion par défaut au nœud <code>http://localhost:3001</code>.</p>
+<h3>Build de production</h3>
+<pre><code>npm run build
+npm run start
+</code><button class="copy" onclick="copy(this)">Copier</button></pre>
+<div class="note"><code>npm run build</code> utilise <code>--webpack</code>. Turbopack échoue sur Windows.</div>
+<h2 id="second">4. Créer un second nœud</h2>
+<pre><code># Bash
+PORT=3002 node bin/naivecoin.js --name 2
+
+# PowerShell
+$env:PORT="3002"; $env:NAME="2"; node bin/naivecoin.js
+</code><button class="copy" onclick="copy(this)">Copier</button></pre>
+<h2 id="multi">5. Connecter deux nœuds</h2>
+<h3>Même PC</h3>
+<p>Lancez le nœud 1 avec le nœud 2 comme pair :</p>
+<pre><code>PEERS=http://localhost:3002 PORT=3001 node bin/naivecoin.js --name 1
+</code><button class="copy" onclick="copy(this)">Copier</button></pre>
+<p>Dans un second terminal :</p>
+<pre><code>PEERS=http://localhost:3001 PORT=3002 node bin/naivecoin.js --name 2
+</code><button class="copy" onclick="copy(this)">Copier</button></pre>
+<p>Sinon, ajoutez le pair à la main dans l'interface : page Pairs → « Ajouter un pair » → <code>http://localhost:3002</code>.</p>
+<h3>Deux PC sur le même Wi-Fi</h3>
+<ol><li>Trouvez l'IP locale du PC qui héberge le nœud : Windows <code>ipconfig</code> → « Adresse IPv4 » (ex. <code>192.168.1.42</code>).</li>
+<li>Lancez le nœud en écoutant sur toutes les interfaces :</li></ol>
+<pre><code>HOST=0.0.0.0 PORT=3001 node bin/naivecoin.js --name 1
+</code><button class="copy" onclick="copy(this)">Copier</button></pre>
+<ol start="3"><li>Sur l'autre PC, lancez le second nœud :</li></ol>
+<pre><code>PEERS=http://192.168.1.42:3001 PORT=3002 node bin/naivecoin.js --name 2
+</code><button class="copy" onclick="copy(this)">Copier</button></pre>
+<ol start="4"><li>Dans l'interface de l'autre PC, connectez-vous au nœud distant : <code>http://192.168.1.42:3001</code>.</li>
+<li>Si la connexion échoue, autorisez Node.js dans le pare-feu Windows (port 3001).</li></ol>
+<div class="note"><code>localhost</code> ne marche pas entre deux PC. Utilisez toujours l'adresse IP locale.</div>
+<h2 id="mine">6. Miner</h2>
+<p>Le minage est manuel et réservé à l'opérateur du nœud :</p>
+<ol><li>Ouvrez <code>http://localhost:3001/miner</code> (console du nœud).</li><li>Cliquez « Miner le bloc de départ » (premier bloc) ou « Miner maintenant ».</li><li>Le bloc contient jusqu'à 2 transactions, plus les frais et la récompense de 50 EGC.</li></ol>
+<div class="note">Si aucune transaction n'attend, le bouton affiche « Rien à miner » (sauf pour le premier bloc).</div>
+<h2 id="wallet">7. Portefeuille</h2>
+<ul><li>Un portefeuille est créé avec 0 EGC. Le premier argent vient du minage.</li><li>Dans l'interface : page « Portefeuille » → créer un portefeuille (12 mots).</li><li>Pour recevoir des EGC de test : bouton « Recevoir 10 EGC du nœud ».</li></ul>
+<h2 id="trouble">8. Dépannage</h2>
+<table><tr><th>Problème</th><th>Cause / Solution</th></tr>
+<tr><td><code>npm run dev</code> manquant dans naivecoin-master</td><td>Le backend n'a pas de script dev. Utilisez <code>node bin/naivecoin.js</code>.</td></tr>
+<tr><td>Port 3001 déjà utilisé</td><td>Un autre nœud tourne. Changez <code>PORT</code>.</td></tr>
+<tr><td><code>http://127.0.0.1:3001</code> ne répond pas</td><td>Le nœud écoute sur <code>::1</code>. Utilisez <code>http://localhost:3001</code>.</td></tr>
+<tr><td><code>-p 3002</code> ignoré</td><td>La variable <code>PORT</code> écrase <code>-p</code>. Utilisez <code>PORT=3002</code>.</td></tr>
+<tr><td>Aucun pair dans la liste</td><td>Les pairs sont en mémoire. Lancez avec <code>PEERS=...</code> ou ajoutez à la main.</td></tr>
+<tr><td>Les utilisateurs n'apparaissent pas dans Pairs</td><td>Les pairs sont des nœuds, pas des navigateurs.</td></tr>
+<tr><td>Build Next.js échoue (Turbopack)</td><td>Utilisez <code>npm run build</code> (qui utilise <code>--webpack</code>).</td></tr></table>
+<h2>9. Fichiers de données</h2>
+<ul><li><code>naivecoin-master/data/&lt;nom&gt;/miner.json</code> : portefeuille de minage du nœud.</li><li>L'interface : portefeuille dans <code>localStorage</code> (<code>esgiscoin.wallet</code>), nœud dans <code>esgiscoin.node</code>.</li></ul>
+<p>Pour repartir de zéro, supprimez <code>data/</code> et videz le localStorage du navigateur.</p>
+<h2>10. Tests</h2><pre><code>cd naivecoin-master
+npm test
+</code><button class="copy" onclick="copy(this)">Copier</button></pre>
+<footer>Guide EsgisCoin — hors ligne. Aucune connexion internet requise.</footer>
+<script>function copy(btn){var pre=btn.parentElement;var code=pre.querySelector('code');var text=code?code.innerText:'';if(navigator.clipboard){navigator.clipboard.writeText(text).then(function(){btn.textContent='Copie';setTimeout(function(){btn.textContent='Copier'},1500)})}else{var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);btn.textContent='Copie';setTimeout(function(){btn.textContent='Copier'},1500)}}</script>
+</div></body></html>
