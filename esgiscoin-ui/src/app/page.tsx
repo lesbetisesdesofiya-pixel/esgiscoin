@@ -80,19 +80,6 @@ export default function WalletPage() {
     nodeUrl,
   } = useApp();
   const [filter, setFilter] = useState<Filter>("all");
-  const [faucetBusy, setFaucetBusy] = useState(false);
-
-  const claim = async () => {
-    setFaucetBusy(true);
-    try {
-      await requestFaucet();
-      notify("success", "EGC envoyés par le robinet du nœud. Ils attendent un bloc.");
-    } catch (cause) {
-      notify("error", cause instanceof Error ? cause.message : "Robinet indisponible.");
-    } finally {
-      setFaucetBusy(false);
-    }
-  };
 
   const filtered = useMemo(() => {
     if (filter === "all") return txs;
@@ -278,19 +265,6 @@ export default function WalletPage() {
                   </span>
                   Copier l’adresse
                 </button>
-                {(balance ?? 0) === 0 ? (
-                  <button
-                    type="button"
-                    onClick={claim}
-                    disabled={faucetBusy}
-                    className="inline-flex items-center gap-2 px-4 py-2 bg-surface text-primary border border-outline-variant rounded-lg text-sm font-medium hover:bg-primary-container disabled:opacity-60"
-                  >
-                    <span className="material-symbols-outlined text-lg" aria-hidden="true">
-                      water_drop
-                    </span>
-                    {faucetBusy ? "Demande envoyée…" : "Recevoir 10 EGC du nœud"}
-                  </button>
-                ) : null}
                 {isLocalNode(nodeUrl) ? (
                   <a
                     href={`${nodeUrl}/miner`}
@@ -406,8 +380,7 @@ export default function WalletPage() {
                   {filtered.length === 0 ? (
                     <tr>
                       <td colSpan={5} className="px-4 py-10 text-center text-sm text-on-surface-variant">
-                        Aucune transaction pour ce filtre. Recevez des EGC par un transfert ou
-                        par le robinet du nœud.
+                        Aucune transaction pour ce filtre. Recevez des EGC par un transfert.
                       </td>
                     </tr>
                   ) : (

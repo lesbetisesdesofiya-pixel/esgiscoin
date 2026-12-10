@@ -62,6 +62,7 @@ function renderMinerPage({ host, port, address, height, mempool, uiUrl }) {
     <button id="mine" type="button" ${canMine ? '' : 'disabled'}>${label}</button>
     <div id="out" role="status" aria-live="polite"></div>
     <p class="hint">Récompense : 50 EGC + les frais, vers l'adresse du nœud. Si un autre nœud trouve le bloc avant, ce nœud abandonne.</p>
+    <p class="hint">Pour voir ces EGC dans votre portefeuille, restaurez-le avec les 12 mots affichés au démarrage du nœud.</p>
   </section>
 
   <section class="card">
