@@ -1,11 +1,14 @@
 // Local page for the node operator. Nothing is mined until the operator clicks.
-function renderMinerPage({ host, port, address, height, mempool, uiUrl }) {
+function renderMinerPage({ host, port, address, mnemonic, height, mempool, uiUrl }) {
     const walletUrl = (uiUrl || 'http://localhost:3000').replace(/\/$/, '');
     const blocksUrl = `${walletUrl}/explorer`;
     const peersUrl = `${walletUrl}/peers`;
+    const restoreUrl = `${walletUrl}/wallet/create?mode=restore`;
     const canMine = mempool > 0 || height === 0;
     const label = height === 0 ? 'Miner le bloc de départ' : canMine ? 'Miner maintenant' : 'Rien à miner';
     const addressJson = JSON.stringify(address);
+    const mnemonicJson = JSON.stringify(mnemonic || '');
+    const words = mnemonic ? mnemonic.split(/\s+/) : [];
 
     return `<!DOCTYPE html>
 <html lang="fr">
@@ -29,6 +32,8 @@ function renderMinerPage({ host, port, address, height, mempool, uiUrl }) {
   button { align-self: flex-start; padding: 10px 18px; border: 0; border-radius: 10px; background: #1e40af; color: #fff; font-size: 14px; font-weight: 600; cursor: pointer; transition: background 0.15s; }
   button:hover:not(:disabled) { background: #1e3a8a; }
   button:disabled { background: #cbd5e1; color: #475569; cursor: default; }
+  button.secondary { background: #fff; color: #1e40af; border: 1px solid #e2e8f0; }
+  button.secondary:hover:not(:disabled) { background: #eff6ff; border-color: #bfdbfe; }
   #out { font-size: 14px; min-height: 20px; color: #0f172a; }
   .links { display: flex; flex-wrap: wrap; gap: 8px; }
   .link { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border: 1px solid #e2e8f0; border-radius: 10px; background: #fff; color: #1e40af; font-size: 13px; font-weight: 500; text-decoration: none; transition: background 0.15s, border-color 0.15s; }
@@ -37,6 +42,9 @@ function renderMinerPage({ host, port, address, height, mempool, uiUrl }) {
   .hint { font-size: 12px; color: #64748b; line-height: 1.5; }
   .status { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: #dcfce7; color: #166534; font-size: 12px; font-weight: 500; }
   .status.offline { background: #fee2e2; color: #991b1b; }
+  .words { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .word { display: flex; align-items: center; gap: 6px; padding: 6px 8px; background: #f1f5f9; border-radius: 8px; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 13px; }
+  .word .num { color: #64748b; font-size: 11px; min-width: 16px; text-align: right; }
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
 </head>
@@ -58,11 +66,24 @@ function renderMinerPage({ host, port, address, height, mempool, uiUrl }) {
   </section>
 
   <section class="card">
+    <h2>Portefeuille du nœud (12 mots)</h2>
+    <p class="hint">Restaurez ces 12 mots dans l'interface pour voir les EGC minés. Ne les partagez jamais.</p>
+    <div class="words">
+      ${words.map((w, i) => `<div class="word"><span class="num">${i + 1}</span>${w}</div>`).join('')}
+    </div>
+    <div class="links">
+      <button class="secondary" type="button" id="copyWords">Copier les 12 mots</button>
+      <a class="link" href="${restoreUrl}" target="_blank" rel="noreferrer">
+        <span class="material">account_balance_wallet</span> Ouvrir le portefeuille
+      </a>
+    </div>
+  </section>
+
+  <section class="card">
     <h2>Minage</h2>
     <button id="mine" type="button" ${canMine ? '' : 'disabled'}>${label}</button>
     <div id="out" role="status" aria-live="polite"></div>
     <p class="hint">Récompense : 50 EGC + les frais, vers l'adresse du nœud. Si un autre nœud trouve le bloc avant, ce nœud abandonne.</p>
-    <p class="hint">Pour voir ces EGC dans votre portefeuille, restaurez-le avec les 12 mots affichés au démarrage du nœud.</p>
   </section>
 
   <section class="card">
@@ -87,7 +108,7 @@ function renderMinerPage({ host, port, address, height, mempool, uiUrl }) {
   const heightEl = document.getElementById('height');
   const balanceEl = document.getElementById('balance');
   const address = ${addressJson};
-  const nodeBase = '';
+  const mnemonic = ${mnemonicJson};
 
   async function refreshBalance() {
     if (!address || address === 'aucune') return;
@@ -120,6 +141,14 @@ function renderMinerPage({ host, port, address, height, mempool, uiUrl }) {
     }
     void refreshBalance();
   }
+
+  document.getElementById('copyWords').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(mnemonic);
+    } catch (error) {
+      // ignore
+    }
+  });
 
   button.addEventListener('click', async () => {
     button.disabled = true;

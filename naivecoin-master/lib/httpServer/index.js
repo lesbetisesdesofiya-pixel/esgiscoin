@@ -292,6 +292,7 @@ class HttpServer {
                 host: node.host,
                 port: node.port,
                 address: miner.wallet ? miner.wallet.address : 'aucune',
+                mnemonic: miner.wallet ? miner.wallet.mnemonic : null,
                 height: lastBlock ? lastBlock.index : 0,
                 mempool: blockchain.getAllTransactions().length,
                 uiUrl: process.env.UI_URL || 'http://localhost:3000'
