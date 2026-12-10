@@ -5,6 +5,7 @@ function renderMinerPage({ host, port, address, height, mempool, uiUrl }) {
     const peersUrl = `${walletUrl}/peers`;
     const canMine = mempool > 0 || height === 0;
     const label = height === 0 ? 'Miner le bloc de départ' : canMine ? 'Miner maintenant' : 'Rien à miner';
+    const addressJson = JSON.stringify(address);
 
     return `<!DOCTYPE html>
 <html lang="fr">
@@ -51,6 +52,7 @@ function renderMinerPage({ host, port, address, height, mempool, uiUrl }) {
     <div class="row"><span class="label">Nœud</span><span class="mono value">${host}:${port}</span></div>
     <div class="row"><span class="label">Adresse de récompense</span></div>
     <div class="mono">${address}</div>
+    <div class="row"><span class="label">Solde du nœud</span><span class="mono value" id="balance">…</span></div>
     <div class="row"><span class="label">Hauteur</span><span class="mono value" id="height">#${height}</span></div>
     <div class="row"><span class="label">Transactions en attente</span><span class="mono value" id="mempool">${mempool}</span></div>
   </section>
@@ -82,6 +84,22 @@ function renderMinerPage({ host, port, address, height, mempool, uiUrl }) {
   const out = document.getElementById('out');
   const mempoolEl = document.getElementById('mempool');
   const heightEl = document.getElementById('height');
+  const balanceEl = document.getElementById('balance');
+  const address = ${addressJson};
+  const nodeBase = '';
+
+  async function refreshBalance() {
+    if (!address || address === 'aucune') return;
+    try {
+      const response = await fetch('/operator/' + encodeURIComponent(address) + '/balance');
+      if (!response.ok) return;
+      const data = await response.json();
+      const egc = (data.balance || 0) / 100000000;
+      balanceEl.textContent = egc.toLocaleString('fr-FR', { maximumFractionDigits: 8 }) + ' EGC';
+    } catch (error) {
+      // Keep the previous value.
+    }
+  }
 
   async function refresh() {
     try {
@@ -99,6 +117,7 @@ function renderMinerPage({ host, port, address, height, mempool, uiUrl }) {
     } catch (error) {
       // The node is busy or stopped: keep the current state.
     }
+    void refreshBalance();
   }
 
   button.addEventListener('click', async () => {
@@ -126,6 +145,8 @@ function renderMinerPage({ host, port, address, height, mempool, uiUrl }) {
     }
   });
 
+  void refresh();
+  void refreshBalance();
   setInterval(refresh, 4000);
 </script>
 </body>
