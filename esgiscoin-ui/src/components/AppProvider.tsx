@@ -21,6 +21,7 @@ import {
 
 const NODE_KEY = "esgiscoin.node";
 const WALLET_KEY = "esgiscoin.wallet";
+const WALLETS_KEY = "esgiscoin.wallets";
 
 export interface AppToast {
   id: number;
@@ -43,6 +44,7 @@ interface AppContextValue {
   mempool: Transaction[];
   peers: Peer[];
   wallet: LocalWallet | null;
+  wallets: LocalWallet[];
   address: string;
   balances: Record<string, number>;
   balance: number | null;
@@ -56,6 +58,7 @@ interface AppContextValue {
   restoreWallet: (secret: string) => Promise<LocalWallet>;
   lockWallet: () => void;
   selectAddress: (address: string) => void;
+  selectWallet: (wallet: LocalWallet | null) => void;
   refresh: () => Promise<void>;
   addPeerToNode: (url: string) => Promise<void>;
   transfer: (input: TransferInput) => Promise<Transaction>;
@@ -153,6 +156,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [mempool, setMempool] = useState<Transaction[]>([]);
   const [peers, setPeers] = useState<Peer[]>([]);
   const [wallet, setWallet] = useState<LocalWallet | null>(null);
+  const [wallets, setWallets] = useState<LocalWallet[]>([]);
   const [address, setAddress] = useState("");
   const [balances, setBalances] = useState<Record<string, number>>({});
   const [loading, setLoading] = useState(false);
@@ -190,6 +194,23 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         localStorage.removeItem(WALLET_KEY);
       }
     }
+
+    const savedWallets = localStorage.getItem(WALLETS_KEY);
+    if (savedWallets) {
+      try {
+        const parsed = JSON.parse(savedWallets) as LocalWallet[];
+        if (Array.isArray(parsed)) setWallets(parsed);
+      } catch {
+        localStorage.removeItem(WALLETS_KEY);
+      }
+    } else if (savedWallet) {
+      try {
+        const parsed = JSON.parse(savedWallet) as LocalWallet;
+        if (parsed?.id && parsed?.secret) setWallets([parsed]);
+      } catch {
+        // ignore
+      }
+    }
   }, []);
 
   const persistWallet = useCallback((next: LocalWallet | null) => {
@@ -197,6 +218,27 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     if (next) localStorage.setItem(WALLET_KEY, JSON.stringify(next));
     else localStorage.removeItem(WALLET_KEY);
   }, []);
+
+  const persistWallets = useCallback((next: LocalWallet[]) => {
+    setWallets(next);
+    localStorage.setItem(WALLETS_KEY, JSON.stringify(next));
+  }, []);
+
+  const selectWallet = useCallback(
+    (next: LocalWallet | null) => {
+      persistWallet(next);
+      setAddress(next?.addresses?.[0] ?? "");
+      if (next) {
+        setWallets((prev) => {
+          const exists = prev.some((item) => item.id === next.id);
+          const updated = exists ? prev : [...prev, next];
+          localStorage.setItem(WALLETS_KEY, JSON.stringify(updated));
+          return updated;
+        });
+      }
+    },
+    [persistWallet],
+  );
 
   const refresh = useCallback(async () => {
     const current = nodeRef.current;
@@ -300,6 +342,13 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
       persistWallet(local);
       setAddress(addresses[0]);
+
+      setWallets((prev) => {
+        const exists = prev.some((item) => item.id === local.id);
+        const updated = exists ? prev : [...prev, local];
+        localStorage.setItem(WALLETS_KEY, JSON.stringify(updated));
+        return updated;
+      });
 
       notify(
         "success",
@@ -429,6 +478,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     mempool,
     peers,
     wallet,
+    wallets,
     address,
     balances,
     balance: address ? balances[address] ?? null : null,
@@ -442,6 +492,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     restoreWallet,
     lockWallet,
     selectAddress,
+    selectWallet,
     refresh,
     addPeerToNode,
     transfer,

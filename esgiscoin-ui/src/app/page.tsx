@@ -65,6 +65,7 @@ function TxBadge({ tx }: { tx: WalletTx }) {
 export default function WalletPage() {
   const {
     wallet,
+    wallets,
     address,
     balance,
     txs,
@@ -76,10 +77,12 @@ export default function WalletPage() {
     notify,
     refresh,
     selectAddress,
+    selectWallet,
     requestFaucet,
     nodeUrl,
   } = useApp();
   const [filter, setFilter] = useState<Filter>("all");
+  const [showWallets, setShowWallets] = useState(false);
 
   const filtered = useMemo(() => {
     if (filter === "all") return txs;
@@ -125,14 +128,24 @@ export default function WalletPage() {
               ))}
             </select>
           ) : null}
-          <Link
-            href="/wallet/create"
+          <button
+            type="button"
+            onClick={() => setShowWallets((value) => !value)}
             className="inline-flex items-center justify-center gap-2 px-4 py-2 bg-primary text-on-primary rounded-lg text-sm font-medium hover:bg-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             <span className="material-symbols-outlined text-lg" aria-hidden="true">
               {wallet ? "swap_horiz" : "add"}
             </span>
             {wallet ? "Changer de portefeuille" : "Créer un portefeuille"}
+          </button>
+          <Link
+            href="/wallet/create"
+            className="inline-flex items-center justify-center gap-2 px-4 py-2 bg-surface text-on-surface border border-outline-variant rounded-lg text-sm font-medium hover:bg-surface-container"
+          >
+            <span className="material-symbols-outlined text-lg" aria-hidden="true">
+              add
+            </span>
+            Nouveau portefeuille
           </Link>
           <Link
             href="/wallet/create?mode=restore"
@@ -165,6 +178,104 @@ export default function WalletPage() {
           Se connecter avec ma phrase
         </Link>
       </div>
+
+      {showWallets ? (
+        <section className="bg-surface border border-outline-variant rounded-xl p-6 shadow-sm flex flex-col gap-4">
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="text-lg font-semibold text-on-surface">Mes portefeuilles</h2>
+            <button
+              type="button"
+              onClick={() => setShowWallets(false)}
+              className="text-xs font-medium text-on-surface-variant hover:text-on-surface"
+            >
+              Fermer
+            </button>
+          </div>
+          {wallets.length === 0 ? (
+            <p className="text-sm text-on-surface-variant">
+              Aucun portefeuille enregistré. Créez-en un ou restaurez-le avec vos 12 mots.
+            </p>
+          ) : (
+            <ul className="flex flex-col gap-3">
+              {wallets.map((item) => (
+                <li
+                  key={item.id}
+                  className={`border rounded-lg p-4 flex flex-col gap-3 ${
+                    wallet?.id === item.id
+                      ? "border-primary bg-primary-container/30"
+                      : "border-outline-variant"
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-sm font-semibold text-on-surface">{item.name}</span>
+                    {wallet?.id === item.id ? (
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-success-container text-on-success-container text-xs font-medium">
+                        Actif
+                      </span>
+                    ) : null}
+                  </div>
+                  <div className="font-mono text-xs text-on-surface break-all bg-surface-container-low p-2 rounded">
+                    {item.addresses[0] ?? "—"}
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        navigator.clipboard.writeText(item.addresses[0] ?? "");
+                        notify("success", "Adresse copiée.");
+                      }}
+                      className="inline-flex items-center gap-1 px-3 py-1.5 bg-surface text-on-surface border border-outline-variant rounded text-xs font-medium hover:bg-surface-container"
+                    >
+                      <span className="material-symbols-outlined text-sm" aria-hidden="true">
+                        content_copy
+                      </span>
+                      Copier l’adresse
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        navigator.clipboard.writeText(item.secret);
+                        notify("success", "Phrase copiée.");
+                      }}
+                      className="inline-flex items-center gap-1 px-3 py-1.5 bg-surface text-on-surface border border-outline-variant rounded text-xs font-medium hover:bg-surface-container"
+                    >
+                      <span className="material-symbols-outlined text-sm" aria-hidden="true">
+                        key
+                      </span>
+                      Copier les mots
+                    </button>
+                    {wallet?.id !== item.id ? (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          selectWallet(item);
+                          setShowWallets(false);
+                          notify("success", `Portefeuille « ${item.name} » activé.`);
+                        }}
+                        className="inline-flex items-center gap-1 px-3 py-1.5 bg-primary text-on-primary rounded text-xs font-medium hover:bg-on-primary-container"
+                      >
+                        <span className="material-symbols-outlined text-sm" aria-hidden="true">
+                          login
+                        </span>
+                        Se connecter
+                      </button>
+                    ) : null}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+          <Link
+            href="/wallet/create"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-surface text-on-surface border border-outline-variant rounded-lg text-sm font-medium hover:bg-surface-container self-start"
+          >
+            <span className="material-symbols-outlined text-lg" aria-hidden="true">
+              add
+            </span>
+            Créer un portefeuille
+          </Link>
+        </section>
+      ) : null}
 
       {!wallet ? (
         <section className="bg-surface border border-outline-variant rounded-xl p-8 flex flex-col items-center text-center gap-4">

@@ -6,10 +6,10 @@ import { useApp } from "@/components/AppProvider";
 import { isLocalNode } from "@/lib/api";
 import { formatEGC, generateMnemonic, parseWords, shortHash } from "@/lib/types";
 
-type Mode = "create" | "restore";
+type Mode = "create" | "restore" | "list";
 
 export default function CreateWalletPage() {
-  const { wallet, address, balance, createWallet, restoreWallet, nodeUrl, notify } =
+  const { wallet, wallets, address, balance, createWallet, restoreWallet, selectWallet, nodeUrl, notify } =
     useApp();
   const [mode, setMode] = useState<Mode>("create");
   const [name, setName] = useState("Portefeuille principal");
@@ -168,6 +168,7 @@ export default function CreateWalletPage() {
           [
             { id: "create", label: "Nouveau portefeuille", icon: "add" },
             { id: "restore", label: "Se connecter", icon: "key" },
+            { id: "list", label: "Mes portefeuilles", icon: "list" },
           ] as const
         ).map((tab) => (
           <button
@@ -278,7 +279,7 @@ export default function CreateWalletPage() {
             </Link>
           </div>
         </form>
-      ) : (
+      ) : mode === "restore" ? (
         <form
           onSubmit={submitRestore}
           className="bg-surface border border-outline-variant rounded-xl p-6 shadow-sm flex flex-col gap-5"
@@ -331,6 +332,83 @@ export default function CreateWalletPage() {
             </Link>
           </div>
         </form>
+      ) : (
+        <section className="bg-surface border border-outline-variant rounded-xl p-6 shadow-sm flex flex-col gap-4">
+          <h2 className="text-lg font-semibold text-on-surface">Mes portefeuilles</h2>
+          {wallets.length === 0 ? (
+            <p className="text-sm text-on-surface-variant">
+              Aucun portefeuille enregistré. Créez-en un ou restaurez-le avec vos 12 mots.
+            </p>
+          ) : (
+            <ul className="flex flex-col gap-3">
+              {wallets.map((item) => (
+                <li
+                  key={item.id}
+                  className={`border rounded-lg p-4 flex flex-col gap-3 ${
+                    wallet?.id === item.id
+                      ? "border-primary bg-primary-container/30"
+                      : "border-outline-variant"
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-sm font-semibold text-on-surface">{item.name}</span>
+                    {wallet?.id === item.id ? (
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-success-container text-on-success-container text-xs font-medium">
+                        Actif
+                      </span>
+                    ) : null}
+                  </div>
+                  <div className="font-mono text-xs text-on-surface break-all bg-surface-container-low p-2 rounded">
+                    {item.addresses[0] ?? "—"}
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        navigator.clipboard.writeText(item.addresses[0] ?? "");
+                        notify("success", "Adresse copiée.");
+                      }}
+                      className="inline-flex items-center gap-1 px-3 py-1.5 bg-surface text-on-surface border border-outline-variant rounded text-xs font-medium hover:bg-surface-container"
+                    >
+                      <span className="material-symbols-outlined text-sm" aria-hidden="true">
+                        content_copy
+                      </span>
+                      Copier l’adresse
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        navigator.clipboard.writeText(item.secret);
+                        notify("success", "Phrase copiée.");
+                      }}
+                      className="inline-flex items-center gap-1 px-3 py-1.5 bg-surface text-on-surface border border-outline-variant rounded text-xs font-medium hover:bg-surface-container"
+                    >
+                      <span className="material-symbols-outlined text-sm" aria-hidden="true">
+                        key
+                      </span>
+                      Copier les mots
+                    </button>
+                    {wallet?.id !== item.id ? (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          selectWallet(item);
+                          notify("success", `Portefeuille « ${item.name} » activé.`);
+                        }}
+                        className="inline-flex items-center gap-1 px-3 py-1.5 bg-primary text-on-primary rounded text-xs font-medium hover:bg-on-primary-container"
+                      >
+                        <span className="material-symbols-outlined text-sm" aria-hidden="true">
+                          login
+                        </span>
+                        Se connecter
+                      </button>
+                    ) : null}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
       )}
 
       <p className="text-xs text-on-surface-variant">
